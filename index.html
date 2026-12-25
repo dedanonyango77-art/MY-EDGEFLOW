@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KES EDGEFLO V13.4 - GBPJPY</title>
+<title>KES EDGEFLO V14 - GBPJPY</title>
 <style>
 :root{--blue:#2563eb;--blue2:#38bdf8;--darkblue:#1e3a8a;--green:#16a34a;--red:#dc2626;--border:#dbeafe}
 *{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow-x:hidden}
@@ -27,7 +27,6 @@ body{background:linear-gradient(135deg,#ffffff 0%,#eff6ff 35%,#dbeafe 70%,#bfdbf
 .check-circle.checked{background:var(--green);color:#fff;font-weight:900}
 .check-text{flex:1;min-width:0}.check-text b{font-size:12.5px;display:block}.check-text small{color:#64748b;font-size:10.5px}
 .toggle{width:38px;height:22px;background:#bfdbfe;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}.toggle.on{background:var(--green)}.toggle::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.3s}.toggle.on::after{left:18px}
-/* PROFESSIONAL X BUTTON */
 .check-del,.del-x{width:30px;height:30px;min-width:30px;border-radius:50%;background:linear-gradient(145deg,#ffffff,#fee2e2);color:#dc2626;border:1px solid #fecaca;box-shadow:0 3px 8px rgba(220,38,38,.18),inset 0 1px 0 #fff;font-weight:900;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;transition:all .18s ease;padding:0}
 .check-del:hover,.del-x:hover{background:linear-gradient(145deg,#ef4444,#dc2626);color:#fff;border-color:#dc2626;box-shadow:0 6px 14px rgba(220,38,38,.35);transform:translateY(-1px) scale(1.06)}
 .check-del:active,.del-x:active{transform:scale(.94);box-shadow:0 2px 6px rgba(220,38,38,.25)}
@@ -41,6 +40,8 @@ body{background:linear-gradient(135deg,#ffffff 0%,#eff6ff 35%,#dbeafe 70%,#bfdbf
 input,select,textarea{width:100%;padding:10px;background:#fff;color:#0f172a;border:1px solid #bfdbfe;border-radius:10px;margin:4px 0}
 button{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;width:100%;cursor:pointer}
 button.ghost{background:#eff6ff;color:var(--darkblue);border:1px solid var(--border)}
+.login-link{color:#2563eb;font-size:12px;font-weight:800;cursor:pointer;text-align:center;display:block;margin-top:12px}
+.login-divider{display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:11px;margin:16px 0}.login-divider:before,.login-divider:after{content:'';flex:1;height:1px;background:#dbeafe}
 .acct-pill{padding:6px 10px;border-radius:18px;border:1px solid var(--border);cursor:pointer;margin:3px;display:inline-block;font-size:10.5px;background:#fff}
 .acct-pill.active{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;font-weight:800}
 .pair-pill{padding:8px 18px;border-radius:12px;background:#fff;border:1px solid var(--border);cursor:pointer;display:inline-block;margin:3px;font-size:13px;font-weight:800}
@@ -51,12 +52,11 @@ button.ghost{background:#eff6ff;color:var(--darkblue);border:1px solid var(--bor
 .modal-box{background:#fff;border-radius:20px;padding:20px;max-width:720px;width:100%;max-height:90vh;overflow:auto}
 .aPlus{padding:16px;border-radius:14px;text-align:center;font-weight:900}.aPlus.green{background:#16a34a;color:#fff}.aPlus.red{background:#dc2626;color:#fff}
 .tab-header{display:flex;justify-content:space-between;align-items:center;gap:8px}.tab-header b{font-size:10.5px;color:#64748b;letter-spacing:1px}.tab-header span{color:var(--blue);font-weight:800}
-#loginOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#fff,#dbeafe,#93c5fd);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+#loginOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#fff,#dbeafe,#93c5fd);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .login-box{background:linear-gradient(180deg,#fff,#eff6ff);border:1px solid #93c5fd;border-radius:22px;padding:26px;max-width:420px;width:100%}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#fff,#dbeafe);border-top:1px solid var(--border);display:flex;padding:8px 4px;z-index:50;overflow-x:auto}
 .bnav{flex:1;min-width:68px;text-align:center;padding:6px 2px;border-radius:10px;cursor:pointer;font-size:10px;color:#64748b}.bnav.active{color:#fff;background:linear-gradient(90deg,var(--blue),var(--blue2))}.bnav span{display:block;font-size:20px}
 .breath-circle{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#38bdf8,#2563eb);margin:18px auto;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;transition:transform 4s}.breath-circle.in{transform:scale(1.25)}.breath-circle.out{transform:scale(.85)}
-/* WIDE LOT CALCULATOR */
 .lot-wrap{width:100%;max-width:none;margin:0}
 .lot-hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#38bdf8);color:#fff;border-radius:24px;padding:26px;box-shadow:0 12px 30px rgba(37,99,235,.28);width:100%}
 .lot-hero small{letter-spacing:2px;opacity:.85;font-size:10px;font-weight:800}
@@ -68,8 +68,7 @@ button.ghost{background:#eff6ff;color:var(--darkblue);border:1px solid var(--bor
 .lot-field label{font-size:10px;letter-spacing:1.2px;color:#64748b;font-weight:900}
 .lot-field input{font-size:20px;font-weight:800;padding:16px;border-radius:14px;text-align:center;color:#1e3a8a}
 .lot-field input:focus{outline:2px solid #38bdf8;border-color:#38bdf8}
-.risk-pills{display:flex;gap:8px;margin:6px 0 2px}
-.risk-pill{flex:1;text-align:center;padding:11px;border-radius:12px;background:#eff6ff;border:1px solid var(--border);font-weight:900;cursor:pointer;color:#1e40af}
+.risk-pills{display:flex;gap:8px;margin:6px 0 2px}.risk-pill{flex:1;text-align:center;padding:11px;border-radius:12px;background:#eff6ff;border:1px solid var(--border);font-weight:900;cursor:pointer;color:#1e40af}
 .risk-pill.active{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff}
 .lot-result{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:20px;padding:26px;text-align:center;margin-top:18px;width:100%}
 .lot-result small{letter-spacing:2px;color:#64748b;font-size:10px;font-weight:900}
@@ -83,24 +82,38 @@ button.ghost{background:#eff6ff;color:var(--darkblue);border:1px solid var(--bor
 </style>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,getDocs,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const c={apiKey:"AIzaSyBNbLsUsCG-GXarWVwTI961vog9v_kVgZY",authDomain:"kesflo-77f45.firebaseapp.com",projectId:"kesflo-77f45",storageBucket:"kesflo-77f45.firebasestorage.app",messagingSenderId:"438618248530",appId:"1:438618248530:web:aa4ef15d1a14d259c1d68b"};
-const db=getFirestore(initializeApp(c));window.db=db;window.fbDoc=doc;window.fbSetDoc=setDoc;window.fbGetDocs=getDocs;window.fbCollection=collection;window.fbServerTimestamp=serverTimestamp;window.firebaseReady=true;
+import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyBCRYkGAAvUcmpTFYoF5ZMrMI1I07MENXQ",authDomain:"edgeflo-1f9ee.firebaseapp.com",projectId:"edgeflo-1f9ee",storageBucket:"edgeflo-1f9ee.firebasestorage.app",messagingSenderId:"539264459216",appId:"1:539264459216:web:1e854944fd3503557119d5"};
+const app=initializeApp(firebaseConfig);
+window.db=getFirestore(app);window.auth=getAuth(app);
+window.fbDoc=doc;window.fbSetDoc=setDoc;window.fbGetDoc=getDoc;window.fbServerTimestamp=serverTimestamp;
+window.fbSignInEmail=signInWithEmailAndPassword;window.fbCreateEmail=createUserWithEmailAndPassword;
+window.fbResetEmail=sendPasswordResetEmail;window.fbSignOut=signOut;
+window.firebaseReady=true;window.currentUser=null;
+onAuthStateChanged(window.auth,function(user){
+window.currentUser=user;
+if(window.onFirebaseAuth)window.onFirebaseAuth(user);
+else window.pendingAuthUser=user;
+});
 </script>
 </head>
 <body>
 <div id="loginOverlay"><div class="login-box">
 <h2 style="text-align:center;margin:0;color:#1e3a8a">KES EDGEFLO</h2>
-<p style="text-align:center;color:#64748b;font-size:10.5px;letter-spacing:1px">V13.4 • GBPJPY • BLUE</p>
-<div style="text-align:center;font-size:11px;color:#16a34a">☁️ Firebase: kesflo-77f45</div>
-<div style="margin:16px 0"><label style="font-size:10.5px;color:#64748b">SELECT ACCOUNT</label>
-<select id="loginSelect"><option value="demo">Demo Account - Demo</option><option value="real1">Real 712228783 - Real</option><option value="real2">Real 2nd Account - Real</option></select></div>
-<div style="margin:16px 0"><label style="font-size:10.5px;color:#64748b">PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password"></div>
-<div id="loginError" style="color:var(--red);font-size:11.5px;text-align:center;display:none"></div>
-<button onclick="doLogin()">🔓 LOGIN & TRADE GBPJPY</button>
-<button class="ghost" style="margin-top:8px" onclick="setPassword()">🔑 SET / CHANGE PASSWORD</button>
+<p style="text-align:center;color:#64748b;font-size:10.5px;letter-spacing:1px">V14 • GBPJPY • BLUE</p>
+<div style="text-align:center;font-size:11px;color:#16a34a">☁️ Firebase: edgeflo-1f9ee</div>
+<div class="login-divider">LOGIN WITH EMAIL</div>
+<div style="margin:10px 0"><label style="font-size:10.5px;color:#64748b">EMAIL</label><input id="loginEmail" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
+<div style="margin:10px 0"><label style="font-size:10.5px;color:#64748b">PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password"></div>
+<div id="loginError" style="color:var(--red);font-size:11.5px;text-align:center;display:none;margin:8px 0"></div>
+<div id="loginSuccess" style="color:#16a34a;font-size:11.5px;text-align:center;display:none;margin:8px 0"></div>
+<button id="authMainBtn" onclick="authSubmit()">✉️ CREATE ACCOUNT</button>
+<span class="login-link" id="authSwitch" onclick="toggleAuthMode()">Already have account? Login</span>
+<span class="login-link" id="forgotLink" onclick="forgotPassword()" style="display:none">Forgot password?</span>
 </div></div>
-<div class="side"><h2>KES EDGEFLO</h2><small style="color:#64748b">V13.4 • GBPJPY ONLY</small>
+<div class="side"><h2>KES EDGEFLO</h2><small style="color:#64748b">V14 • GBPJPY ONLY</small>
+<div id="userBadge" style="font-size:11px;color:#1e40af;margin-top:6px;word-break:break-all"></div>
 <div style="margin:10px 0"><button class="backup-btn" onclick="exportBackup()" style="width:100%">💾 BACKUP</button></div>
 <div id="cloudBadge" style="background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:8px;text-align:center;font-size:11px;color:#166534">☁️ SAFE SYNC</div>
 <div style="margin:14px 0"><b style="font-size:10px;color:#64748b">ACCOUNTS</b><div id="acctSwitch" style="margin-top:8px"></div><button class="ghost" style="margin-top:8px;font-size:11px;padding:8px" onclick="logout()">🔒 Logout / Switch</button></div>
@@ -194,8 +207,7 @@ const db=getFirestore(initializeApp(c));window.db=db;window.fbDoc=doc;window.fbS
 <div class="lot-stat"><small>TAKE PROFIT</small><h3 id="lotTP">0 pips</h3></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button style="flex:1;min-width:200px;padding:16px" onclick="calcLot()">CALCULATE LOT</button><button class="ghost" style="flex:1;min-width:200px;padding:16px" onclick="useLotInJournal()">USE IN JOURNAL →</button></div>
-</div>
-<div class="lot-panel"><b style="color:#1e3a8a">⚡ Quick Lot — 1% Risk</b><p style="color:#64748b;font-size:12px;margin:4px 0 12px">Based on your current total balance</p>
+</div><div class="lot-panel"><b style="color:#1e3a8a">⚡ Quick Lot — 1% Risk</b><p style="color:#64748b;font-size:12px;margin:4px 0 12px">Based on your current total balance</p>
 <div class="lot-quick">
 <div class="lot-stat"><small>8 PIPS SL</small><h3 id="quickGJ8">0.00</h3><small>lots</small></div>
 <div class="lot-stat" style="border:2px solid #38bdf8;background:#eff6ff"><small>10 PIPS SL ⭐</small><h3 id="quickGJ10">0.00</h3><small>lots</small></div>
@@ -270,10 +282,51 @@ function totalWithdrawn(){return(allWithdrawals[curId]||[]).reduce(function(a,b)
 function totalProfit(){return(allTrades[curId]||[]).reduce(function(a,b){return a+(+b.pl||0)},0)}
 function totalBalance(){return totalDeposited()+totalProfit()-totalWithdrawn()}
 
-function renderLoginSelect(){$('loginSelect').innerHTML=accounts.map(function(a){return'<option value="'+a.id+'">'+a.name+' - '+a.type+'</option>'}).join('');$('loginSelect').value=curId}
-function doLogin(){var pass=localStorage.getItem('edgeflo_pass')||'';if(pass&&$('loginPass').value!==pass){$('loginError').style.display='block';$('loginError').innerText='Wrong password';return}curId=$('loginSelect').value;saveAll();$('loginOverlay').style.display='none';renderAccts();renderAllChecks();updateDash();drawCal()}
-function setPassword(){var p=prompt('Set new password:');if(p){localStorage.setItem('edgeflo_pass',p);alert('Password saved')}}
-function logout(){$('loginOverlay').style.display='flex';renderLoginSelect()}
+function loginMsg(err,ok){var e=$('loginError'),s=$('loginSuccess');if(e){e.style.display=err?'block':'none';e.innerText=err||''}if(s){s.style.display=ok?'block':'none';s.innerText=ok||''}}
+function authErrorText(e){var c=e&&e.code||'';
+if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return'Wrong email or password. If new, create account first.';
+if(c==='auth/email-already-in-use')return'Email already registered. Login instead.';
+if(c==='auth/weak-password')return'Password too weak. Use at least 6 characters.';
+if(c==='auth/invalid-email')return'Enter a valid email address.';
+if(c==='auth/unauthorized-domain')return'Domain not authorized in Firebase. Add dedanonyango77-art.github.io';
+return(e&&e.message)||'Login failed. Try again.'}
+var authMode=localStorage.getItem('edgeflo_hasAccount')?'login':'create';
+function setAuthMode(mode){authMode=mode;
+if(mode==='create'){$('authMainBtn').innerText='✉️ CREATE ACCOUNT';$('authSwitch').innerText='Already have account? Login';$('forgotLink').style.display='none';loginMsg('','New user? Create account first.')}
+else{$('authMainBtn').innerText='🔓 LOGIN & TRADE GBPJPY';$('authSwitch').innerText='New user? Create account';$('forgotLink').style.display='block';loginMsg('','Welcome back. Login to continue.')}}
+function toggleAuthMode(){setAuthMode(authMode==='create'?'login':'create')}
+function authSubmit(){if(authMode==='create')createAccount();else doLogin()}
+async function doLogin(){if(!window.firebaseReady)return loginMsg('Firebase loading, wait 2 seconds and try again.');
+var email=$('loginEmail').value.trim(),pass=$('loginPass').value;
+if(!email||!pass)return loginMsg('Enter email and password.');
+loginMsg('','Logging in...');
+try{await window.fbSignInEmail(window.auth,email,pass);localStorage.setItem('edgeflo_hasAccount','1')}catch(e){loginMsg(authErrorText(e));if((e.code||'')==='auth/invalid-credential')setAuthMode('create')}}
+async function createAccount(){if(!window.firebaseReady)return loginMsg('Firebase loading, wait 2 seconds and try again.');
+var email=$('loginEmail').value.trim(),pass=$('loginPass').value;
+if(!email||!pass)return loginMsg('Enter email and password to create account.');
+loginMsg('','Creating account...');
+try{await window.fbCreateEmail(window.auth,email,pass);localStorage.setItem('edgeflo_hasAccount','1')}catch(e){loginMsg(authErrorText(e));if((e.code||'')==='auth/email-already-in-use')setAuthMode('login')}}
+async function forgotPassword(){if(!window.firebaseReady)return loginMsg('Firebase loading, wait 2 seconds and try again.');
+var email=$('loginEmail').value.trim();if(!email)return loginMsg('Type your email above first, then tap Forgot password.');
+try{await window.fbResetEmail(window.auth,email);loginMsg('','✅ Password reset email sent to '+email+'. Check inbox/spam.')}catch(e){loginMsg(authErrorText(e))}}
+window.onFirebaseAuth=async function(user){
+if(!user){$('loginOverlay').style.display='flex';if($('userBadge'))$('userBadge').innerText='';return}
+localStorage.setItem('edgeflo_hasAccount','1');
+loginMsg('','✅ Logged in as '+(user.email||''));
+if($('userBadge'))$('userBadge').innerText='👤 '+(user.displayName||user.email||'');
+try{
+var snap=await window.fbGetDoc(window.fbDoc(window.db,'users',user.uid));
+if(snap.exists()){var d=snap.data();
+if(d.accounts)accounts=d.accounts;if(d.trades)allTrades=d.trades;if(d.withdrawals)allWithdrawals=d.withdrawals;
+if(d.deposits)allDeposits=d.deposits;if(d.checks)checksState=d.checks;if(d.customChecks)customChecks=d.customChecks;
+if($('cloudBadge'))$('cloudBadge').innerText='☁️ CLOUD LOADED';
+}else{cloudSave()}
+}catch(e){console.error(e);if($('cloudBadge'))$('cloudBadge').innerText='⚠️ Cloud load failed, local data shown'}
+$('loginOverlay').style.display='none';renderAccts();renderAllChecks();updateDash();drawCal();
+};
+if(window.pendingAuthUser!==undefined&&window.firebaseReady)window.onFirebaseAuth(window.pendingAuthUser);
+async function logout(){try{if(window.firebaseReady)await window.fbSignOut(window.auth)}catch(e){}
+$('loginOverlay').style.display='flex';setAuthMode('login')}
 function renderAccts(){$('acctSwitch').innerHTML=accounts.map(function(a){return'<span class="acct-pill '+(a.id===curId?'active':'')+'" onclick="switchAcct(\''+a.id+'\')">'+a.name+'</span>'}).join('');$('curAcctLabel').innerText=curAcct().name}
 function switchAcct(id){curId=id;saveAll();renderAccts();updateDash();drawCal()}
 
@@ -350,8 +403,7 @@ ctx.beginPath();pts.forEach(function(p,i){var x=pts.length===1?w/2:i/(pts.length
 
 function addTrade(){var pl=parseFloat($('jPL').value);if(isNaN(pl))return alert('Enter P/L');
 if(!allTrades[curId])allTrades[curId]=[];allTrades[curId].unshift({id:Date.now(),pair:'GBPJPY',dir:$('jDir').value,session:$('jSession').value,lot:$('jLot').value,pl:pl,setup:$('jSetup').value,grade:$('jGrade').value,note:$('jNote').value,emotion:$('jEmotion').value,img1:shotData[1],img2:shotData[2],img3:shotData[3],dateStr:todayKey(),time:new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'})});
-saveAll();clearShots();updateDash();drawCal();alert('Trade saved')}
-var currentTradeId=null;
+saveAll();clearShots();updateDash();drawCal();alert('Trade saved')}var currentTradeId=null;
 function renderJournal(){var trades=allTrades[curId]||[],html=trades.length?trades.map(function(t){return'<div class="journal-row" onclick="openTrade('+t.id+')"><div>'+t.dir+'</div><div>GBPJPY</div><div>'+esc(t.setup)+' '+esc(t.grade)+'<br><small>'+t.dateStr+'</small></div><div style="color:'+(t.pl>=0?'#16a34a':'#dc2626')+';font-weight:800">$'+(+t.pl).toFixed(2)+'</div><div>'+(t.lot||'')+'</div></div>'}).join(''):'<p style="color:#64748b">No trades yet</p>';
 if($('journalList'))$('journalList').innerHTML=html;if($('recentTrades'))$('recentTrades').innerHTML=html}
 function openTrade(id){var t=(allTrades[curId]||[]).find(function(x){return x.id===id});if(!t)return;currentTradeId=id;$('modalTitle').innerText='GBPJPY '+t.dir+' $'+(+t.pl).toFixed(2);
@@ -378,7 +430,11 @@ $('dayTitle').innerText=ds;$('dayBody').innerHTML=trades.length?trades.map(funct
 function closeDayModal(){$('dayModal').classList.remove('show')}
 
 var cloudTimer=null;
-function cloudSave(){clearTimeout(cloudTimer);cloudTimer=setTimeout(async function(){if(!window.firebaseReady)return;try{await window.fbSetDoc(window.fbDoc(window.db,'edgeflo','main'),{accounts:accounts,trades:allTrades,withdrawals:allWithdrawals,deposits:allDeposits,checks:checksState,customChecks:customChecks,updatedAt:window.fbServerTimestamp()},{merge:true});if($('cloudBadge'))$('cloudBadge').innerText='☁️ SYNCED '+new Date().toLocaleTimeString()}catch(e){console.error(e)}},800)}
+function cloudSave(){clearTimeout(cloudTimer);cloudTimer=setTimeout(async function(){
+if(!window.firebaseReady||!window.currentUser)return;
+try{await window.fbSetDoc(window.fbDoc(window.db,'users',window.currentUser.uid),{accounts:accounts,trades:allTrades,withdrawals:allWithdrawals,deposits:allDeposits,checks:checksState,customChecks:customChecks,email:window.currentUser.email||'',updatedAt:window.fbServerTimestamp()},{merge:true});
+if($('cloudBadge'))$('cloudBadge').innerText='☁️ SYNCED '+new Date().toLocaleTimeString()}
+catch(e){console.error(e);if($('cloudBadge'))$('cloudBadge').innerText='⚠️ Sync failed'}},800)}
 function exportBackup(){var data={accounts:accounts,trades:allTrades,withdrawals:allWithdrawals,deposits:allDeposits,checks:checksState,customChecks:customChecks};var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='KES-EDGEFLO-backup.json';a.click()}function pipValue(){var u=parseFloat($('lotUSDJPY').value)||150;return 1000/u}
 function setRisk(v,el){$('lotRisk').value=v;document.querySelectorAll('.risk-pill').forEach(function(p){p.classList.remove('active')});if(el)el.classList.add('active');calcLot()}
 function calcLot(){var bal=parseFloat($('lotBalance').value)||0,risk=parseFloat($('lotRisk').value)||1,sl=parseFloat($('lotSL').value)||10,rr=parseFloat($('lotRR').value)||3;
@@ -392,7 +448,6 @@ function updateLotQuick(){if(!$('quickGJ10'))return;var bal=totalBalance();if(ba
 $('quickGJ8').innerText=(r/(8*pip)).toFixed(2);$('quickGJ10').innerText=(r/(10*pip)).toFixed(2);$('quickGJ12').innerText=(r/(12*pip)).toFixed(2)}
 function useLotInJournal(){$('jLot').value=calcLot().toFixed(2);tab('journal');alert('Lot copied to Journal')}
 
-/* TRADINGVIEW - CREATE ONCE, DRAWINGS STAY */
 var tvUser=localStorage.getItem('edgeflo_tvUser')||'',tvInterval='15';
 var tvWidget=null,tvLoaded=false,tvChartReady=false;
 function saveTVUser(){tvUser=$('tvUser').value.trim();localStorage.setItem('edgeflo_tvUser',tvUser);$('tvUserLabel').innerText=tvUser||'Not set'}
@@ -428,11 +483,9 @@ recognition.onend=function(){isRecording=false;live.style.display='none';if(voic
 try{recognition.start()}catch(e){alert('Tap again')}}
 function clearVoiceText(){if(confirm('Clear?'))$('jNote').value=''}
 
-/* SAFE START */
 try{applyTabOrder()}catch(e){console.error(e)}
 try{initDragTabs()}catch(e){console.error(e)}
-try{renderLoginSelect()}catch(e){console.error(e)}
-try{$('loginOverlay').style.display='flex'}catch(e){}
+try{$('loginOverlay').style.display='flex';setAuthMode(authMode)}catch(e){}
 try{var todayISO=new Date().toISOString().slice(0,10);$('wDate').value=todayISO;$('dDate').value=todayISO}catch(e){}
 try{$('tvUser').value=tvUser;$('tvUserLabel').innerText=tvUser||'Not set'}catch(e){}
 try{renderAccts()}catch(e){console.error(e)}
